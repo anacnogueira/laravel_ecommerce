@@ -93,6 +93,12 @@ class Product extends Model
         ->get();
     }
 
+    public function scopeInactive($query)
+    {
+        return $query->where('status', 'N')
+        ->get();
+    }
+
     public function scopeHighlight($query)
     {
         return $query->where('status', 'S')

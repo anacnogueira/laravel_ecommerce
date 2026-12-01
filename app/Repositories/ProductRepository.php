@@ -34,6 +34,15 @@ class ProductRepository implements ProductRepositoryInterface
     }
 
     /**
+     * Get all Inactive Products
+     * @return array
+     */
+    public function getAllInactiveProducts()
+    {
+        return $this->entity->inactive();
+    }
+
+    /**
      * Get all highlight Products
      * @return array
      */

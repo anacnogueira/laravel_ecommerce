@@ -31,6 +31,24 @@ class ProductService
     }
 
     /**
+     * list all active products
+     * @return array
+    */
+    public function getAllActiveProducts()
+    {
+        return $this->productRepository->getAllActiveProducts();
+    }
+
+    /**
+     * list all inactive products
+     * @return array
+    */
+    public function getAllInactiveProducts()
+    {
+        return $this->productRepository->getAllProducts();
+    }
+
+    /**
      * list all highlight products
      * @return array
     */

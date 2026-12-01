@@ -85,6 +85,8 @@ Route::prefix('admin')->as('admin.')->group(function(){
         Route::resource('partners', PartnerController::class);
 
         //4.5 Produtos
+        Route::get('products/active', [ProductController::class, 'index'])->name('products.active');
+        Route::get('products/inactive', [ProductController::class, 'index'])->name('products.inactive');
         Route::resource('products', ProductController::class);
         Route::get('products/duplicate/{id}', [ProductController::class, 'duplicate'])->name('products.duplicate');
 

@@ -15,7 +15,8 @@
         @php
             $msg = urlencode('Olá, estou com dúvidas para navegar no site');
         @endphp
-        <p>Verifique seu e-mail para começar a fazer suas compras em nosso site.</p>
+        <p>Antes de começar a fazer suas compras, você precisa validar seu cadastro no link que te enviamos pelo e-mail
+            cadastrado.</p>
         <p>Em caso de dúvida, entre em contato no link do <a href="{{ route('pages.contact') }}">Formulário de Contato</a> ou
             <br>
             por <a href="https://api.whatsapp.com/send?1=pt_BR&phone=5512988681452&text={{ $msg }}">WhatsApp</a>.

@@ -8,6 +8,7 @@ use App\Services\SupplierService;
 use App\Services\BrandService;
 use App\Services\CategoryService;
 use App\Http\Requests\Admin\StoreUpdateProductRequest;
+use Illuminate\Http\Request;
 
 class ProductController extends Controller
 {
@@ -44,11 +45,20 @@ class ProductController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $products = $this->productService->getAllProducts();
+        if ($request->routeIs('admin.products.active')) {
+            $title = 'Produtos Ativos';
+            $products = $this->productService->getAllActiveProducts();
+        } elseif ($request->routeIs('admin.products.inactive')) {
+             $title = 'Produtos Inativos';
+             $products = $this->productService->getAllInactiveProducts();
+        } else {
+            $title = 'Todos os Produtos';
+            $products = $this->productService->getAllProducts();
+        }
 
-        return view('admin.products.index', compact('products'));
+        return view('admin.products.index', compact('products', 'title'));
     }
 
     /**
@@ -85,6 +95,11 @@ class ProductController extends Controller
     public function show(string $id)
     {
         $product = $this->productService->getProductById($id);
+
+        if (!$product) {
+            return redirect()->back();
+        }
+
         $product->origin = $this->origins[$product->origin];
         $product->highlight = $product->highlight == 'S' ? 'Sim' : 'Não';
         $product->news = $product->news == 'S' ? 'Sim' : 'Não';
